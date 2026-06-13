@@ -1,0 +1,24 @@
+```json
+{
+  "scene_1": {
+      "visual": "A clean whiteboard or digital screen appears. A large square is drawn in the center. Its total side length is labeled '(a+b)' horizontally and vertically.",
+      "audio": "Hello mathematicians! Today, we're going to explore a fundamental algebraic identity: the square of a binomial, (a+b)². Imagine we have a large square. How do we find its total area?"
+  },
+  "scene_2": {
+      "visual": "The large square from Scene 1 remains. Horizontal and vertical lines appear, dividing the square into four smaller distinct rectangular sections. The lengths 'a' and 'b' are clearly marked along both the top and left sides, showing how the total side length (a+b) is composed.",
+      "audio": "To understand this formula visually, let's break down our large square. We can divide its sides into two segments: one of length 'a' and another of length 'b'. This naturally splits our big square into four smaller, simpler shapes."
+  },
+  "scene_3": {
+      "visual": "Each of the four smaller sections is highlighted one by one. \n1. Top-left section highlights: labeled 'a' x 'a'. The area 'a²' appears.\n2. Top-right section highlights: labeled 'a' x 'b'. The area 'ab' appears.\n3. Bottom-left section highlights: labeled 'b' x 'a'. The area 'ab' (or 'ba') appears.\n4. Bottom-right section highlights: labeled 'b' x 'b'. The area 'b²' appears.",
+      "audio": "Now, let's calculate the area of each of these smaller parts. The top-left section is a square with sides 'a' and 'a', so its area is 'a²'. The top-right is a rectangle with sides 'a' and 'b', giving an area of 'ab'. The bottom-left is also a rectangle with sides 'b' and 'a', so its area is 'ab'. Finally, the bottom-right section is a square with sides 'b' and 'b', making its area 'b²'."
+  },
+  "scene_4": {
+      "visual": "All four individual area calculations (a², ab, ab, b²) are shown. They then animate, moving together to form a sum: 'a² + ab + ab + b²'. The two 'ab' terms combine into '2ab', transforming the expression to 'a² + 2ab + b²'.",
+      "audio": "To find the total area of our original large square, we simply add the areas of all these smaller parts together. We have 'a²' plus 'ab' plus another 'ab' plus 'b²'. Notice that we have two identical 'ab' terms. We can combine these like terms!"
+  },
+  "scene_5": {
+      "visual": "The final simplified formula is prominently displayed on the screen: '(a+b)² = a² + 2ab + b²'. A checkmark or 'Q.E.D.' symbol appears next to it.",
+      "audio": "And there you have it! By adding all the pieces of our puzzle together, we arrive at the complete expansion of (a+b)²: it equals a² plus two 'ab's plus b². This visual method provides a clear and intuitive understanding of why this important algebraic formula works. Great job!"
+  }
+}
+```
