@@ -1,0 +1,11 @@
+streamlit
+joblib
+scikit-learn
+pandas
+numpy
+sympy
+matplotlib
+Pillow
+opencv-python
+python-dotenv
+google-genai
