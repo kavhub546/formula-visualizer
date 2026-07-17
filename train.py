@@ -7,7 +7,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
 
 # Load dataset
-df = pd.read_csv("data/algebra_dataset.csv")
+df = pd.read_csv("data/master_formula_data.csv")
 
 # Features and labels
 X = df["formula"]

@@ -1,0 +1,60 @@
+[
+    {
+        "scene": 1,
+        "title": "Introduction to the Pythagorean identity",
+        "formula_state": "sin^2(x) + cos^2(x) = ?",
+        "animation": "write_formula",
+        "highlight": [
+            "sin^2(x)",
+            "cos^2(x)"
+        ],
+        "visual_description": "A blank equation with sine and cosine terms",
+        "narration": "The Pythagorean identity is a fundamental concept in trigonometry. Let's start by writing the equation."
+    },
+    {
+        "scene": 2,
+        "title": "Derivation of the Pythagorean identity",
+        "formula_state": "sin^2(x) + cos^2(x) = (sin(x))^2 + (cos(x))^2",
+        "animation": "transform",
+        "highlight": [
+            "(sin(x))^2",
+            "(cos(x))^2"
+        ],
+        "visual_description": "The equation is transformed to show the squared terms",
+        "narration": "We can derive the Pythagorean identity by using the definitions of sine and cosine."
+    },
+    {
+        "scene": 3,
+        "title": "Using the unit circle",
+        "formula_state": "sin^2(x) + cos^2(x) = (x-coordinate)^2 + (y-coordinate)^2",
+        "animation": "draw_circle",
+        "highlight": [
+            "(x-coordinate)^2",
+            "(y-coordinate)^2"
+        ],
+        "visual_description": "A unit circle is drawn with x and y coordinates",
+        "narration": "The Pythagorean identity can be understood using the unit circle, where the sum of the squares of the coordinates is equal to 1."
+    },
+    {
+        "scene": 4,
+        "title": "Simplifying the equation",
+        "formula_state": "sin^2(x) + cos^2(x) = 1",
+        "animation": "simplify",
+        "highlight": [
+            "1"
+        ],
+        "visual_description": "The equation is simplified to show the final result",
+        "narration": "By using the unit circle, we can simplify the equation to show that the sum of the squares of the sine and cosine terms is equal to 1."
+    },
+    {
+        "scene": 5,
+        "title": "Conclusion",
+        "formula_state": "sin^2(x) + cos^2(x) = 1",
+        "animation": "conclude",
+        "highlight": [
+            "sin^2(x) + cos^2(x)"
+        ],
+        "visual_description": "The final equation is displayed with a conclusion message",
+        "narration": "The Pythagorean identity is a fundamental concept in trigonometry, and it has many applications in various fields."
+    }
+]

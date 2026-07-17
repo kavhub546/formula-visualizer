@@ -1,8 +1,10 @@
-from renderers.algebra_renderer import render_algebra
+import json
 
-with open("current_formula.txt", "r") as f:
-    formula = f.read().strip()
+from renderers.algebra_renderer import render_video
 
-render_algebra(formula)
+with open("generated/video_script.json", "r", encoding="utf-8") as f:
+    video_script = json.load(f)
 
-print("Slides generated")
+render_video(video_script)
+
+print("Slides generated.")

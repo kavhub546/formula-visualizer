@@ -1,49 +1,100 @@
-from gtts import gTTS
+import json
 import os
+import re
+
+from gtts import gTTS
+
+# --------------------------------------------------
+# OUTPUT DIRECTORY
+# --------------------------------------------------
 
 os.makedirs("generated/audio", exist_ok=True)
 
-with open("current_formula.txt", "r") as f:
-    formula = f.read().strip()
-    spoken_formula = formula
 
-    spoken_formula = spoken_formula.replace("(a+b)^2",
-    "open parenthesis a plus b close parenthesis squared")
+# --------------------------------------------------
+# Convert Math Text to Natural Speech
+# --------------------------------------------------
 
-    spoken_formula = spoken_formula.replace("(a-b)^2",
-    "open parenthesis a minus b close parenthesis squared")
+def format_math_for_speech(text):
 
-    spoken_formula = spoken_formula.replace("a^2-b^2",
-    "a squared minus b squared")
+    # Powers
+    text = text.replace("^2", " squared")
+    text = text.replace("^3", " cubed")
 
-    spoken_formula = spoken_formula.replace("^2",
-    " squared")
+    # Multiplication
+    text = text.replace("*", " times ")
 
-    spoken_formula = spoken_formula.replace("^3",
-    " cubed")
+    # Division
+    text = text.replace("/", " divided by ")
 
-    spoken_formula = spoken_formula.replace("+",
-    " plus ")
+    # Equals
+    text = text.replace("=", " equals ")
 
-spoken_formula = spoken_formula.replace("-",
-    " minus ")
+    # Plus / Minus
+    text = text.replace("+", " plus ")
+    text = text.replace("-", " minus ")
 
-spoken_formula = spoken_formula.replace("=",
-    " equals ")
-audio_texts = [
-    f"This is the algebraic formula {spoken_formula}",
-    f"We are analyzing the expression {spoken_formula}",
-    f"This formula contains algebraic variables and operators",
-    f"We can study and transform the expression algebraically",
-    f"This concludes the analysis of {spoken_formula}"
-]
+    # Common functions
+    text = text.replace("sin", "sine")
+    text = text.replace("cos", "cosine")
+    text = text.replace("tan", "tangent")
+    text = text.replace("ln", "natural logarithm")
+    text = text.replace("log", "logarithm")
 
-for i, text in enumerate(audio_texts, start=1):
+    # Integrals
+    text = text.replace("∫", "integral of")
 
-    tts = gTTS(text)
+    # Square root
+    text = text.replace("√", "square root of ")
 
-    tts.save(
-        f"generated/audio/scene_{i}.mp3"
+    # Separate variables like ab -> a b
+    text = re.sub(r"\bab\b", "a b", text)
+    text = re.sub(r"\bac\b", "a c", text)
+    text = re.sub(r"\bbc\b", "b c", text)
+    text = re.sub(r"\bcd\b", "c d", text)
+    text = re.sub(r"\bxy\b", "x y", text)
+    text = re.sub(r"\byz\b", "y z", text)
+
+    # Collapse extra spaces
+    text = re.sub(r"\s+", " ", text)
+
+    return text.strip()
+
+
+# --------------------------------------------------
+# LOAD VIDEO SCRIPT
+# --------------------------------------------------
+
+with open(
+    "generated/video_script.json",
+    "r",
+    encoding="utf-8"
+) as f:
+
+    video_script = json.load(f)
+
+
+# --------------------------------------------------
+# GENERATE AUDIO
+# --------------------------------------------------
+
+for scene in video_script:
+
+    narration = format_math_for_speech(
+        scene["narration"]
     )
 
-print("Audio generated.")
+    print(f"Generating Audio : Scene {scene['scene']}")
+    print(narration)
+
+    tts = gTTS(
+        text=narration,
+        lang="en",
+        slow=False
+    )
+
+    tts.save(
+        f"generated/audio/scene_{scene['scene']}.mp3"
+    )
+
+print("All narration audio generated successfully.")

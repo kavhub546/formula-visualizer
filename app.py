@@ -22,7 +22,7 @@ vectorizer = joblib.load("models/vectorizer.pkl")
 # -------------------
 
 client = genai.Client(
-    api_key=os.getenv("GOOGLE_API_KEY")
+    api_key=os.getenv("GROQ_API_KEY")
 )
 
 # -------------------
@@ -56,7 +56,7 @@ elif uploaded_file:
     image = Image.open(uploaded_file)
 
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-2.0-flash.5-flash",
         contents=[
             "Extract the algebraic formula from this image. Return only the formula.",
             image
@@ -100,7 +100,7 @@ Return formatted text.
     st.write("DEBUG TYPE:", formula_type)
 
     explanation = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="llama-3.3-70b-versatile",
         contents=prompt
     )
 
